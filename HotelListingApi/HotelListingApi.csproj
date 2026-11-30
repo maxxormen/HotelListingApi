@@ -25,7 +25,7 @@
 </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\HotelListingApiCommon\HotelListingApiCommon.csproj" />
+    <ProjectReference Include="..\HotelListingApiCommon\HotelListingApiCommon.csproj" />
   </ItemGroup>
 
 </Project>

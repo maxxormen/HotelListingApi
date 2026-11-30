@@ -4,14 +4,14 @@
     "C:\\Users\\User\\Desktop\\COURSES\\ASP.NET Core API\\HotelListingApi\\HotelListingApi\\HotelListingApi.csproj": {}
   },
   "projects": {
-    "C:\\Users\\User\\Desktop\\COURSES\\ASP.NET Core API\\HotelListingApiCommon\\HotelListingApiCommon.csproj": {
+    "C:\\Users\\User\\Desktop\\COURSES\\ASP.NET Core API\\HotelListingApi\\HotelListingApiCommon\\HotelListingApiCommon.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\User\\Desktop\\COURSES\\ASP.NET Core API\\HotelListingApiCommon\\HotelListingApiCommon.csproj",
+        "projectUniqueName": "C:\\Users\\User\\Desktop\\COURSES\\ASP.NET Core API\\HotelListingApi\\HotelListingApiCommon\\HotelListingApiCommon.csproj",
         "projectName": "HotelListingApiCommon",
-        "projectPath": "C:\\Users\\User\\Desktop\\COURSES\\ASP.NET Core API\\HotelListingApiCommon\\HotelListingApiCommon.csproj",
+        "projectPath": "C:\\Users\\User\\Desktop\\COURSES\\ASP.NET Core API\\HotelListingApi\\HotelListingApiCommon\\HotelListingApiCommon.csproj",
         "packagesPath": "C:\\Users\\User\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\User\\Desktop\\COURSES\\ASP.NET Core API\\HotelListingApiCommon\\obj\\",
+        "outputPath": "C:\\Users\\User\\Desktop\\COURSES\\ASP.NET Core API\\HotelListingApi\\HotelListingApiCommon\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\User\\AppData\\Roaming\\NuGet\\NuGet.Config",
@@ -363,8 +363,8 @@
           "net10.0": {
             "targetAlias": "net10.0",
             "projectReferences": {
-              "C:\\Users\\User\\Desktop\\COURSES\\ASP.NET Core API\\HotelListingApiCommon\\HotelListingApiCommon.csproj": {
-                "projectPath": "C:\\Users\\User\\Desktop\\COURSES\\ASP.NET Core API\\HotelListingApiCommon\\HotelListingApiCommon.csproj"
+              "C:\\Users\\User\\Desktop\\COURSES\\ASP.NET Core API\\HotelListingApi\\HotelListingApiCommon\\HotelListingApiCommon.csproj": {
+                "projectPath": "C:\\Users\\User\\Desktop\\COURSES\\ASP.NET Core API\\HotelListingApi\\HotelListingApiCommon\\HotelListingApiCommon.csproj"
               }
             }
           }

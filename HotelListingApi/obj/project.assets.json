@@ -6435,8 +6435,8 @@
     },
     "HotelListingApiCommon/1.0.0": {
       "type": "project",
-      "path": "../../HotelListingApiCommon/HotelListingApiCommon.csproj",
-      "msbuildProject": "../../HotelListingApiCommon/HotelListingApiCommon.csproj"
+      "path": "../HotelListingApiCommon/HotelListingApiCommon.csproj",
+      "msbuildProject": "../HotelListingApiCommon/HotelListingApiCommon.csproj"
     }
   },
   "projectFileDependencyGroups": {
@@ -6479,8 +6479,8 @@
         "net10.0": {
           "targetAlias": "net10.0",
           "projectReferences": {
-            "C:\\Users\\User\\Desktop\\COURSES\\ASP.NET Core API\\HotelListingApiCommon\\HotelListingApiCommon.csproj": {
-              "projectPath": "C:\\Users\\User\\Desktop\\COURSES\\ASP.NET Core API\\HotelListingApiCommon\\HotelListingApiCommon.csproj"
+            "C:\\Users\\User\\Desktop\\COURSES\\ASP.NET Core API\\HotelListingApi\\HotelListingApiCommon\\HotelListingApiCommon.csproj": {
+              "projectPath": "C:\\Users\\User\\Desktop\\COURSES\\ASP.NET Core API\\HotelListingApi\\HotelListingApiCommon\\HotelListingApiCommon.csproj"
             }
           }
         }
