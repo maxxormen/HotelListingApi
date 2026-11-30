@@ -3,7 +3,8 @@ using Microsoft.EntityFrameworkCore;
 using HotelListingApi.Data;
 using HotelListingApi.DTOs.Country;
 using HotelListingApi.Contracts;
-using HotelListingApi.Results;
+using HotelListingApiCommon.Results;
+using HotelListingApiCommon.Constants;
 using Microsoft.AspNetCore.Authorization;
 
 namespace HotelListingApi.Controllers;
@@ -29,7 +30,7 @@ public class CountriesController : BaseApiController
 
     // GET: api/Countries/5
     [HttpGet("{id}")]
-    [Authorize(Roles = "Administrator")]
+    [Authorize(Roles = RoleNames.Administrator)]
     public async Task<ActionResult<GetCountryDto?>> GetCountry(int id)
     {
         var result = await countryService.GetCountryAsync(id);
@@ -39,7 +40,7 @@ public class CountriesController : BaseApiController
     // PUT: api/Countries/5
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPut("{id}")]
-    [Authorize(Roles = "Administrator")]
+    [Authorize(Roles = RoleNames.Administrator)]
     public async Task<ActionResult> PutCountry(int id, UpdateCountryDto countryDto)
     {
         var result = await countryService.UpdateCountryAsync(id, countryDto);
@@ -49,7 +50,7 @@ public class CountriesController : BaseApiController
     // POST: api/Countries
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPost]
-    [Authorize(Roles = "Administrator")]
+    [Authorize(Roles = RoleNames.Administrator)]
     public async Task<ActionResult<Country>> PostCountry(CreateCountryDto countryDto)
     {
         var result = await countryService.CreateCountryAsync(countryDto);
@@ -59,7 +60,7 @@ public class CountriesController : BaseApiController
 
     // DELETE: api/Countries/5
     [HttpDelete("{id}")]
-    [Authorize(Roles = "Administrator")]
+    [Authorize(Roles = RoleNames.Administrator)]
     public async Task<IActionResult> DeleteCountry(int id)
     {
         var result = await countryService.DeleteCountryAsync(id);

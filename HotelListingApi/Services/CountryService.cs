@@ -4,8 +4,8 @@ using HotelListingApi.Data;
 using HotelListingApi.DTOs.Country;
 using HotelListingApi.DTOs.Hotel;
 using HotelListingApi.Contracts;
-using HotelListingApi.Constants;
-using HotelListingApi.Results;
+using HotelListingApiCommon.Constants;
+using HotelListingApiCommon.Results;
 using AutoMapper;
 using AutoMapper.QueryableExtensions;
 

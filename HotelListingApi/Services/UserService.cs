@@ -4,7 +4,8 @@ using AutoMapper;
 using HotelListingApi.Contracts;
 using HotelListingApi.Data;
 using HotelListingApi.DTOs.Auth;
-using HotelListingApi.Results;
+using HotelListingApiCommon.Results;
+using HotelListingApiCommon.Constants;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
@@ -39,7 +40,7 @@ public class UserService(UserManager<ApplicationUser> userManager, IMapper mappe
 
         await userManager.AddToRoleAsync(user, registerUserDto.Role);
 
-        if (registerUserDto.Role == "Hotel Admin")
+        if (registerUserDto.Role == RoleNames.HotelAdmin)
         {
             var hotelAdmin = hotelListingDbContext.HotelAdmins.Add(
                 new HotelAdmin

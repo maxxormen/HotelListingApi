@@ -1,5 +1,5 @@
 using HotelListingApi.DTOs.Hotel;
-using HotelListingApi.Results;
+using HotelListingApiCommon.Results;
 
 namespace HotelListingApi.Contracts;
 

@@ -1,4 +1,4 @@
-using HotelListingApi.Constants;
+using HotelListingApiCommon.Constants;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 

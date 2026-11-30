@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using HotelListingApi.DTOs.Hotel;
 using HotelListingApi.Contracts;
-using HotelListingApi.Results;
+using HotelListingApiCommon.Results;
 
 namespace HotelListingApi.Controllers;
 

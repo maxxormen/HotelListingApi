@@ -9,6 +9,7 @@
       "HotelListingApi/1.0.0": {
         "dependencies": {
           "AutoMapper": "16.2.0",
+          "HotelListingApiCommon": "1.0.0",
           "Microsoft.AspNetCore.Authentication.JwtBearer": "10.0.12",
           "Microsoft.AspNetCore.Identity.EntityFrameworkCore": "10.0.12",
           "Microsoft.AspNetCore.OpenApi": "10.0.7",
@@ -1957,6 +1958,14 @@
             "fileVersion": "9.0.1125.51716"
           }
         }
+      },
+      "HotelListingApiCommon/1.0.0": {
+        "runtime": {
+          "HotelListingApiCommon.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
       }
     }
   },
@@ -2847,6 +2856,11 @@
       "sha512": "sha512-s8yUYuYYu+PAwvBdhLG1KyrGrk9gkYeuPxfAsXsTqqWyepwSyEw8hAaflW4nO98NG52YpYI1am2+9o+79h2RtQ==",
       "path": "system.security.cryptography.protecteddata/9.0.11",
       "hashPath": "system.security.cryptography.protecteddata.9.0.11.nupkg.sha512"
+    },
+    "HotelListingApiCommon/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
     }
   }
 }

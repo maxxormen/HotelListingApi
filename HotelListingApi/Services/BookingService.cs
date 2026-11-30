@@ -1,10 +1,11 @@
 using HotelListingApi.Contracts;
 using HotelListingApi.Data;
 using HotelListingApi.DTOs.Booking;
-using HotelListingApi.Results;
+using HotelListingApiCommon.Results;
 using Microsoft.EntityFrameworkCore;
 using AutoMapper;
 using AutoMapper.QueryableExtensions;
+using HotelListingApiCommon.Constants;
 
 namespace HotelListingApi.Services;
 

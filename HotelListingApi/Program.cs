@@ -3,7 +3,7 @@ using HotelListingApi.Services;
 using HotelListingApi.MappingProfiles;
 using Microsoft.EntityFrameworkCore;
 using HotelListingApi.Contracts;
-using HotelListingApi.Constants;
+using HotelListingApiCommon.Constants;
 using Microsoft.AspNetCore.Authentication;
 using HotelListingApi.Handlers;
 using Microsoft.AspNetCore.Authentication.JwtBearer;

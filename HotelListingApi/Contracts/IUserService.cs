@@ -1,5 +1,5 @@
 using HotelListingApi.DTOs.Auth;
-using HotelListingApi.Results;
+using HotelListingApiCommon.Results;
 
 namespace HotelListingApi.Contracts;
 public interface IUserService

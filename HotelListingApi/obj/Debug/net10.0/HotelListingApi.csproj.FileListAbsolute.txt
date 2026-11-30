@@ -282,3 +282,5 @@ C:\Users\User\Desktop\COURSES\ASP.NET Core API\HotelListingApi\HotelListingApi\b
 C:\Users\User\Desktop\COURSES\ASP.NET Core API\HotelListingApi\HotelListingApi\bin\Debug\net10.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
 C:\Users\User\Desktop\COURSES\ASP.NET Core API\HotelListingApi\HotelListingApi\bin\Debug\net10.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
 C:\Users\User\Desktop\COURSES\ASP.NET Core API\HotelListingApi\HotelListingApi\bin\Debug\net10.0\Microsoft.Bcl.Cryptography.dll
+C:\Users\User\Desktop\COURSES\ASP.NET Core API\HotelListingApi\HotelListingApi\bin\Debug\net10.0\HotelListingApiCommon.dll
+C:\Users\User\Desktop\COURSES\ASP.NET Core API\HotelListingApi\HotelListingApi\bin\Debug\net10.0\HotelListingApiCommon.pdb

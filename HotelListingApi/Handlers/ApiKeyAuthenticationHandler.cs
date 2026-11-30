@@ -5,7 +5,7 @@ using System.Text;
 using HotelListingApi.DTOs.Auth;
 using HotelListingApi.Contracts;
 using System.Security.Claims;
-using HotelListingApi.Constants;
+using HotelListingApiCommon.Constants;
 
 namespace HotelListingApi.Handlers;
 

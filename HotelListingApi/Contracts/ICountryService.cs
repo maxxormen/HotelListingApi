@@ -1,6 +1,5 @@
-
 using HotelListingApi.DTOs.Country;
-using HotelListingApi.Results;
+using HotelListingApiCommon.Results;
 
 namespace HotelListingApi.Contracts;
 public interface ICountryService

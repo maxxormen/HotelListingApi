@@ -3,11 +3,10 @@ using AutoMapper;
 
 using HotelListingApi.Data;
 using HotelListingApi.Contracts;
-using HotelListingApi.Constants;
-using HotelListingApi.DTOs.Country;
+using HotelListingApiCommon.Constants;
 using HotelListingApi.DTOs.Hotel;
 using AutoMapper.QueryableExtensions;
-using HotelListingApi.Results;
+using HotelListingApiCommon.Results;
 
 namespace HotelListingApi.Services;
 

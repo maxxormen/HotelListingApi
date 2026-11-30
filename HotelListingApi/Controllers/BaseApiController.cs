@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
-using HotelListingApi.Constants;
-using HotelListingApi.Results;
+using HotelListingApiCommon.Constants;
+using HotelListingApiCommon.Results;
 
 namespace HotelListingApi.Controllers;
 
