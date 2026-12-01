@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using HotelListingApi.Data;
-using HotelListingApi.DTOs.Country;
-using HotelListingApi.Contracts;
+using HotelListingApiDomain.Data;
+using HotelListingApiApplication.DTOs.Country;
+using HotelListingApiApplication.Contracts;
 using HotelListingApiCommon.Results;
 using HotelListingApiCommon.Constants;
 using Microsoft.AspNetCore.Authorization;

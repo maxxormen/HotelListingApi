@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
-using HotelListingApi.DTOs.Booking;
-using HotelListingApi.Contracts;
+using HotelListingApiApplication.DTOs.Booking;
+using HotelListingApiApplication.Contracts;
 using Microsoft.AspNetCore.Authorization;
 using HotelListingApi.AuthorizationFilters;
 

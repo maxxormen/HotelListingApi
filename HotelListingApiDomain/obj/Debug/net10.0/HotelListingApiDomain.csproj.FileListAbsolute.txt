@@ -1,0 +1,16 @@
+C:\Users\User\Desktop\COURSES\ASP.NET Core API\HotelListingApi\HotelListingApiDomain\bin\Debug\net10.0\HotelListingApiDomain.deps.json
+C:\Users\User\Desktop\COURSES\ASP.NET Core API\HotelListingApi\HotelListingApiDomain\bin\Debug\net10.0\HotelListingApiDomain.dll
+C:\Users\User\Desktop\COURSES\ASP.NET Core API\HotelListingApi\HotelListingApiDomain\bin\Debug\net10.0\HotelListingApiDomain.pdb
+C:\Users\User\Desktop\COURSES\ASP.NET Core API\HotelListingApi\HotelListingApiDomain\bin\Debug\net10.0\HotelListingApiCommon.dll
+C:\Users\User\Desktop\COURSES\ASP.NET Core API\HotelListingApi\HotelListingApiDomain\bin\Debug\net10.0\HotelListingApiCommon.pdb
+C:\Users\User\Desktop\COURSES\ASP.NET Core API\HotelListingApi\HotelListingApiDomain\obj\Debug\net10.0\HotelListingApiDomain.csproj.AssemblyReference.cache
+C:\Users\User\Desktop\COURSES\ASP.NET Core API\HotelListingApi\HotelListingApiDomain\obj\Debug\net10.0\HotelListingApiDomain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\User\Desktop\COURSES\ASP.NET Core API\HotelListingApi\HotelListingApiDomain\obj\Debug\net10.0\HotelListingApiDomain.AssemblyInfoInputs.cache
+C:\Users\User\Desktop\COURSES\ASP.NET Core API\HotelListingApi\HotelListingApiDomain\obj\Debug\net10.0\HotelListingApiDomain.AssemblyInfo.cs
+C:\Users\User\Desktop\COURSES\ASP.NET Core API\HotelListingApi\HotelListingApiDomain\obj\Debug\net10.0\HotelListingApiDomain.csproj.CoreCompileInputs.cache
+C:\Users\User\Desktop\COURSES\ASP.NET Core API\HotelListingApi\HotelListingApiDomain\obj\Debug\net10.0\HotelListingApiDomain.sourcelink.json
+C:\Users\User\Desktop\COURSES\ASP.NET Core API\HotelListingApi\HotelListingApiDomain\obj\Debug\net10.0\HotelLis.E9E37431.Up2Date
+C:\Users\User\Desktop\COURSES\ASP.NET Core API\HotelListingApi\HotelListingApiDomain\obj\Debug\net10.0\HotelListingApiDomain.dll
+C:\Users\User\Desktop\COURSES\ASP.NET Core API\HotelListingApi\HotelListingApiDomain\obj\Debug\net10.0\refint\HotelListingApiDomain.dll
+C:\Users\User\Desktop\COURSES\ASP.NET Core API\HotelListingApi\HotelListingApiDomain\obj\Debug\net10.0\HotelListingApiDomain.pdb
+C:\Users\User\Desktop\COURSES\ASP.NET Core API\HotelListingApi\HotelListingApiDomain\obj\Debug\net10.0\ref\HotelListingApiDomain.dll

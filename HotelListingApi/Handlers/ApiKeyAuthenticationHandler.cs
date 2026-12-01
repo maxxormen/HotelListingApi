@@ -2,8 +2,8 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.Extensions.Options;
 using System.Text.Encodings.Web;
 using System.Text;
-using HotelListingApi.DTOs.Auth;
-using HotelListingApi.Contracts;
+using HotelListingApiApplication.DTOs.Auth;
+using HotelListingApiApplication.Contracts;
 using System.Security.Claims;
 using HotelListingApiCommon.Constants;
 

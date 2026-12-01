@@ -9,13 +9,14 @@
       "HotelListingApi/1.0.0": {
         "dependencies": {
           "AutoMapper": "16.2.0",
-          "HotelListingApiCommon": "1.0.0",
+          "HotelListingApiApplication": "1.0.0",
+          "HotelListingApiDomain": "1.0.0",
           "Microsoft.AspNetCore.Authentication.JwtBearer": "10.0.12",
           "Microsoft.AspNetCore.Identity.EntityFrameworkCore": "10.0.12",
-          "Microsoft.AspNetCore.OpenApi": "10.0.7",
+          "Microsoft.AspNetCore.OpenApi": "10.0.12",
           "Microsoft.EntityFrameworkCore.Design": "10.0.12",
           "Microsoft.EntityFrameworkCore.SqlServer": "10.0.12",
-          "Microsoft.VisualStudio.Web.CodeGeneration.Design": "10.0.2"
+          "Microsoft.VisualStudio.Web.CodeGeneration.Design": "10.0.3"
         },
         "runtime": {
           "HotelListingApi.dll": {}
@@ -620,14 +621,14 @@
           }
         }
       },
-      "Microsoft.AspNetCore.OpenApi/10.0.7": {
+      "Microsoft.AspNetCore.OpenApi/10.0.12": {
         "dependencies": {
-          "Microsoft.OpenApi": "2.0.0"
+          "Microsoft.OpenApi": "2.12.0"
         },
         "runtime": {
           "lib/net10.0/Microsoft.AspNetCore.OpenApi.dll": {
-            "assemblyVersion": "10.0.7.0",
-            "fileVersion": "10.0.726.21808"
+            "assemblyVersion": "10.0.12.0",
+            "fileVersion": "10.0.1226.42308"
           }
         }
       },
@@ -1249,7 +1250,7 @@
           }
         }
       },
-      "Microsoft.DotNet.Scaffolding.Shared/10.0.2": {
+      "Microsoft.DotNet.Scaffolding.Shared/10.0.3": {
         "dependencies": {
           "Humanizer": "2.14.1",
           "Microsoft.CodeAnalysis.CSharp": "5.0.0",
@@ -1267,8 +1268,8 @@
         },
         "runtime": {
           "lib/net9.0/Microsoft.DotNet.Scaffolding.Shared.dll": {
-            "assemblyVersion": "10.0.2.0",
-            "fileVersion": "10.0.226.5601"
+            "assemblyVersion": "10.0.3.0",
+            "fileVersion": "10.0.326.52704"
           }
         }
       },
@@ -1489,11 +1490,11 @@
           }
         }
       },
-      "Microsoft.OpenApi/2.0.0": {
+      "Microsoft.OpenApi/2.12.0": {
         "runtime": {
           "lib/net8.0/Microsoft.OpenApi.dll": {
-            "assemblyVersion": "2.0.0.0",
-            "fileVersion": "2.0.0.0"
+            "assemblyVersion": "2.12.0.0",
+            "fileVersion": "2.12.0.0"
           }
         }
       },
@@ -1513,7 +1514,7 @@
           }
         }
       },
-      "Microsoft.VisualStudio.Web.CodeGeneration/10.0.2": {
+      "Microsoft.VisualStudio.Web.CodeGeneration/10.0.3": {
         "dependencies": {
           "Humanizer": "2.14.1",
           "Microsoft.AspNetCore.Razor.Language": "6.0.24",
@@ -1529,7 +1530,7 @@
           "Microsoft.EntityFrameworkCore": "10.0.12",
           "Microsoft.EntityFrameworkCore.Design": "10.0.12",
           "Microsoft.Extensions.DependencyModel": "10.0.12",
-          "Microsoft.VisualStudio.Web.CodeGeneration.EntityFrameworkCore": "10.0.2",
+          "Microsoft.VisualStudio.Web.CodeGeneration.EntityFrameworkCore": "10.0.3",
           "Mono.TextTemplating": "3.0.0",
           "Newtonsoft.Json": "13.0.4",
           "NuGet.Packaging": "6.12.1",
@@ -1538,12 +1539,12 @@
         },
         "runtime": {
           "lib/net10.0/Microsoft.VisualStudio.Web.CodeGeneration.dll": {
-            "assemblyVersion": "10.0.2.0",
-            "fileVersion": "10.0.226.5601"
+            "assemblyVersion": "10.0.3.0",
+            "fileVersion": "10.0.326.52704"
           }
         }
       },
-      "Microsoft.VisualStudio.Web.CodeGeneration.Core/10.0.2": {
+      "Microsoft.VisualStudio.Web.CodeGeneration.Core/10.0.3": {
         "dependencies": {
           "Humanizer": "2.14.1",
           "Microsoft.AspNetCore.Razor.Language": "6.0.24",
@@ -1556,7 +1557,7 @@
           "Microsoft.CodeAnalysis.Razor": "6.0.24",
           "Microsoft.CodeAnalysis.Workspaces.Common": "5.0.0",
           "Microsoft.Extensions.DependencyModel": "10.0.12",
-          "Microsoft.VisualStudio.Web.CodeGeneration.Templating": "10.0.2",
+          "Microsoft.VisualStudio.Web.CodeGeneration.Templating": "10.0.3",
           "Mono.TextTemplating": "3.0.0",
           "Newtonsoft.Json": "13.0.4",
           "NuGet.Packaging": "6.12.1",
@@ -1565,12 +1566,12 @@
         },
         "runtime": {
           "lib/net10.0/Microsoft.VisualStudio.Web.CodeGeneration.Core.dll": {
-            "assemblyVersion": "10.0.2.0",
-            "fileVersion": "10.0.226.5601"
+            "assemblyVersion": "10.0.3.0",
+            "fileVersion": "10.0.326.52704"
           }
         }
       },
-      "Microsoft.VisualStudio.Web.CodeGeneration.Design/10.0.2": {
+      "Microsoft.VisualStudio.Web.CodeGeneration.Design/10.0.3": {
         "dependencies": {
           "Humanizer": "2.14.1",
           "Microsoft.AspNetCore.Razor.Language": "6.0.24",
@@ -1583,11 +1584,11 @@
           "Microsoft.CodeAnalysis.Razor": "6.0.24",
           "Microsoft.CodeAnalysis.Workspaces.Common": "5.0.0",
           "Microsoft.CodeAnalysis.Workspaces.MSBuild": "5.0.0",
-          "Microsoft.DotNet.Scaffolding.Shared": "10.0.2",
+          "Microsoft.DotNet.Scaffolding.Shared": "10.0.3",
           "Microsoft.EntityFrameworkCore": "10.0.12",
           "Microsoft.EntityFrameworkCore.Design": "10.0.12",
           "Microsoft.Extensions.DependencyModel": "10.0.12",
-          "Microsoft.VisualStudio.Web.CodeGenerators.Mvc": "10.0.2",
+          "Microsoft.VisualStudio.Web.CodeGenerators.Mvc": "10.0.3",
           "Mono.TextTemplating": "3.0.0",
           "Newtonsoft.Json": "13.0.4",
           "NuGet.Packaging": "6.12.1",
@@ -1596,12 +1597,12 @@
         },
         "runtime": {
           "lib/net10.0/dotnet-aspnet-codegenerator-design.dll": {
-            "assemblyVersion": "10.0.2.0",
-            "fileVersion": "10.0.226.5601"
+            "assemblyVersion": "10.0.3.0",
+            "fileVersion": "10.0.326.52704"
           }
         }
       },
-      "Microsoft.VisualStudio.Web.CodeGeneration.EntityFrameworkCore/10.0.2": {
+      "Microsoft.VisualStudio.Web.CodeGeneration.EntityFrameworkCore/10.0.3": {
         "dependencies": {
           "Humanizer": "2.14.1",
           "Microsoft.AspNetCore.Razor.Language": "6.0.24",
@@ -1614,11 +1615,11 @@
           "Microsoft.CodeAnalysis.Razor": "6.0.24",
           "Microsoft.CodeAnalysis.Workspaces.Common": "5.0.0",
           "Microsoft.CodeAnalysis.Workspaces.MSBuild": "5.0.0",
-          "Microsoft.DotNet.Scaffolding.Shared": "10.0.2",
+          "Microsoft.DotNet.Scaffolding.Shared": "10.0.3",
           "Microsoft.EntityFrameworkCore": "10.0.12",
           "Microsoft.EntityFrameworkCore.Design": "10.0.12",
           "Microsoft.Extensions.DependencyModel": "10.0.12",
-          "Microsoft.VisualStudio.Web.CodeGeneration.Core": "10.0.2",
+          "Microsoft.VisualStudio.Web.CodeGeneration.Core": "10.0.3",
           "Mono.TextTemplating": "3.0.0",
           "Newtonsoft.Json": "13.0.4",
           "NuGet.Packaging": "6.12.1",
@@ -1627,12 +1628,12 @@
         },
         "runtime": {
           "lib/net10.0/Microsoft.VisualStudio.Web.CodeGeneration.EntityFrameworkCore.dll": {
-            "assemblyVersion": "10.0.2.0",
-            "fileVersion": "10.0.226.5601"
+            "assemblyVersion": "10.0.3.0",
+            "fileVersion": "10.0.326.52704"
           }
         }
       },
-      "Microsoft.VisualStudio.Web.CodeGeneration.Templating/10.0.2": {
+      "Microsoft.VisualStudio.Web.CodeGeneration.Templating/10.0.3": {
         "dependencies": {
           "Humanizer": "2.14.1",
           "Microsoft.AspNetCore.Razor.Language": "6.0.24",
@@ -1645,7 +1646,7 @@
           "Microsoft.CodeAnalysis.Razor": "6.0.24",
           "Microsoft.CodeAnalysis.Workspaces.Common": "5.0.0",
           "Microsoft.Extensions.DependencyModel": "10.0.12",
-          "Microsoft.VisualStudio.Web.CodeGeneration.Utils": "10.0.2",
+          "Microsoft.VisualStudio.Web.CodeGeneration.Utils": "10.0.3",
           "Mono.TextTemplating": "3.0.0",
           "Newtonsoft.Json": "13.0.4",
           "NuGet.Packaging": "6.12.1",
@@ -1654,12 +1655,12 @@
         },
         "runtime": {
           "lib/net10.0/Microsoft.VisualStudio.Web.CodeGeneration.Templating.dll": {
-            "assemblyVersion": "10.0.2.0",
-            "fileVersion": "10.0.226.5601"
+            "assemblyVersion": "10.0.3.0",
+            "fileVersion": "10.0.326.52704"
           }
         }
       },
-      "Microsoft.VisualStudio.Web.CodeGeneration.Utils/10.0.2": {
+      "Microsoft.VisualStudio.Web.CodeGeneration.Utils/10.0.3": {
         "dependencies": {
           "Humanizer": "2.14.1",
           "Microsoft.Build": "17.11.48",
@@ -1669,7 +1670,7 @@
           "Microsoft.CodeAnalysis.Common": "5.0.0",
           "Microsoft.CodeAnalysis.Features": "5.0.0",
           "Microsoft.CodeAnalysis.Workspaces.Common": "5.0.0",
-          "Microsoft.DotNet.Scaffolding.Shared": "10.0.2",
+          "Microsoft.DotNet.Scaffolding.Shared": "10.0.3",
           "Microsoft.Extensions.DependencyModel": "10.0.12",
           "Mono.TextTemplating": "3.0.0",
           "Newtonsoft.Json": "13.0.4",
@@ -1679,12 +1680,12 @@
         },
         "runtime": {
           "lib/net10.0/Microsoft.VisualStudio.Web.CodeGeneration.Utils.dll": {
-            "assemblyVersion": "10.0.2.0",
-            "fileVersion": "10.0.226.5601"
+            "assemblyVersion": "10.0.3.0",
+            "fileVersion": "10.0.326.52704"
           }
         }
       },
-      "Microsoft.VisualStudio.Web.CodeGenerators.Mvc/10.0.2": {
+      "Microsoft.VisualStudio.Web.CodeGenerators.Mvc/10.0.3": {
         "dependencies": {
           "Humanizer": "2.14.1",
           "Microsoft.AspNetCore.Razor.Language": "6.0.24",
@@ -1697,11 +1698,11 @@
           "Microsoft.CodeAnalysis.Razor": "6.0.24",
           "Microsoft.CodeAnalysis.Workspaces.Common": "5.0.0",
           "Microsoft.CodeAnalysis.Workspaces.MSBuild": "5.0.0",
-          "Microsoft.DotNet.Scaffolding.Shared": "10.0.2",
+          "Microsoft.DotNet.Scaffolding.Shared": "10.0.3",
           "Microsoft.EntityFrameworkCore": "10.0.12",
           "Microsoft.EntityFrameworkCore.Design": "10.0.12",
           "Microsoft.Extensions.DependencyModel": "10.0.12",
-          "Microsoft.VisualStudio.Web.CodeGeneration": "10.0.2",
+          "Microsoft.VisualStudio.Web.CodeGeneration": "10.0.3",
           "Mono.TextTemplating": "3.0.0",
           "Newtonsoft.Json": "13.0.4",
           "NuGet.Packaging": "6.12.1",
@@ -1710,8 +1711,8 @@
         },
         "runtime": {
           "lib/net10.0/Microsoft.VisualStudio.Web.CodeGenerators.Mvc.dll": {
-            "assemblyVersion": "10.0.2.0",
-            "fileVersion": "10.0.226.5601"
+            "assemblyVersion": "10.0.3.0",
+            "fileVersion": "10.0.326.52704"
           }
         }
       },
@@ -1959,9 +1960,35 @@
           }
         }
       },
+      "HotelListingApiApplication/1.0.0": {
+        "dependencies": {
+          "AutoMapper": "16.2.0",
+          "HotelListingApiCommon": "1.0.0",
+          "HotelListingApiDomain": "1.0.0"
+        },
+        "runtime": {
+          "HotelListingApiApplication.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
       "HotelListingApiCommon/1.0.0": {
         "runtime": {
           "HotelListingApiCommon.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "HotelListingApiDomain/1.0.0": {
+        "dependencies": {
+          "HotelListingApiCommon": "1.0.0",
+          "Microsoft.AspNetCore.Identity.EntityFrameworkCore": "10.0.12",
+          "Microsoft.EntityFrameworkCore.SqlServer": "10.0.12"
+        },
+        "runtime": {
+          "HotelListingApiDomain.dll": {
             "assemblyVersion": "1.0.0.0",
             "fileVersion": "1.0.0.0"
           }
@@ -2360,12 +2387,12 @@
       "path": "microsoft.aspnetcore.identity.entityframeworkcore/10.0.12",
       "hashPath": "microsoft.aspnetcore.identity.entityframeworkcore.10.0.12.nupkg.sha512"
     },
-    "Microsoft.AspNetCore.OpenApi/10.0.7": {
+    "Microsoft.AspNetCore.OpenApi/10.0.12": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-vKiAcGXG0BwNVw3bOjjWRLnp9tR18dR7MiwpvC94h0yFS+zfnzGHzS/JmmgwUdRixrGxrlIMRAWrVc+2DfAGlg==",
-      "path": "microsoft.aspnetcore.openapi/10.0.7",
-      "hashPath": "microsoft.aspnetcore.openapi.10.0.7.nupkg.sha512"
+      "sha512": "sha512-7RnQ/UKn+kK3JDLmTpW+vVqNErWthGPAVAy1aIiBzv4ucQ6g9NFvOJUuT0PHcpvcJxGVxctMxj6t+NESWMrgHQ==",
+      "path": "microsoft.aspnetcore.openapi/10.0.12",
+      "hashPath": "microsoft.aspnetcore.openapi.10.0.12.nupkg.sha512"
     },
     "Microsoft.AspNetCore.Razor.Language/6.0.24": {
       "type": "package",
@@ -2493,12 +2520,12 @@
       "path": "microsoft.diasymreader/2.0.0",
       "hashPath": "microsoft.diasymreader.2.0.0.nupkg.sha512"
     },
-    "Microsoft.DotNet.Scaffolding.Shared/10.0.2": {
+    "Microsoft.DotNet.Scaffolding.Shared/10.0.3": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-jDtDiBUsSCRWKZWC1VIjr0IlybvkrpySpufNLp8s6ZaCdSGoYOIGb13Mv7fnSfksHrLrUFPVtcfS6PznX8iBsg==",
-      "path": "microsoft.dotnet.scaffolding.shared/10.0.2",
-      "hashPath": "microsoft.dotnet.scaffolding.shared.10.0.2.nupkg.sha512"
+      "sha512": "sha512-ZoBT4+vcKiiw3qRXLJ9T4ytbZL4POs94LIyCnj5DI32/PxAvjp9ZJipPvuW+TilQv12mfQcWp5xBeTLHE0Wcig==",
+      "path": "microsoft.dotnet.scaffolding.shared/10.0.3",
+      "hashPath": "microsoft.dotnet.scaffolding.shared.10.0.3.nupkg.sha512"
     },
     "Microsoft.EntityFrameworkCore/10.0.12": {
       "type": "package",
@@ -2619,12 +2646,12 @@
       "path": "microsoft.net.stringtools/17.11.48",
       "hashPath": "microsoft.net.stringtools.17.11.48.nupkg.sha512"
     },
-    "Microsoft.OpenApi/2.0.0": {
+    "Microsoft.OpenApi/2.12.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-GGYLfzV/G/ct80OZ45JxnWP7NvMX1BCugn/lX7TH5o0lcVaviavsLMTxmFV2AybXWjbi3h6FF1vgZiTK6PXndw==",
-      "path": "microsoft.openapi/2.0.0",
-      "hashPath": "microsoft.openapi.2.0.0.nupkg.sha512"
+      "sha512": "sha512-0xB/be+f6qYOhvQPUrVsLrau+fkowYv6gt9RIkajMhwT7sZnqtcA797yW3bS5kgSje+AQW4xZgyLnW641YFioQ==",
+      "path": "microsoft.openapi/2.12.0",
+      "hashPath": "microsoft.openapi.2.12.0.nupkg.sha512"
     },
     "Microsoft.SqlServer.Server/1.0.0": {
       "type": "package",
@@ -2640,54 +2667,54 @@
       "path": "microsoft.visualstudio.solutionpersistence/1.0.52",
       "hashPath": "microsoft.visualstudio.solutionpersistence.1.0.52.nupkg.sha512"
     },
-    "Microsoft.VisualStudio.Web.CodeGeneration/10.0.2": {
+    "Microsoft.VisualStudio.Web.CodeGeneration/10.0.3": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-LhwZTguLVNS7STgweJz/Akd1HSDHzoQBiAukcJ0t3k8QIwo5RON6UDle/w8YDnmTdSDDwZ/3BVdvPPpkrq22Ng==",
-      "path": "microsoft.visualstudio.web.codegeneration/10.0.2",
-      "hashPath": "microsoft.visualstudio.web.codegeneration.10.0.2.nupkg.sha512"
+      "sha512": "sha512-D6NprFdW+yjFcF27lzVB2j8ZXVaZLRVofT/e9WMLu7vjdUmb9fRyBWhQyz7L9hIx8vEwZwUNQgZ3Wg2Yu7ymEg==",
+      "path": "microsoft.visualstudio.web.codegeneration/10.0.3",
+      "hashPath": "microsoft.visualstudio.web.codegeneration.10.0.3.nupkg.sha512"
     },
-    "Microsoft.VisualStudio.Web.CodeGeneration.Core/10.0.2": {
+    "Microsoft.VisualStudio.Web.CodeGeneration.Core/10.0.3": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-MnjMLuWnW5Um7CFzfW9Wt1x7RvTCkz8GRM8vEiTxsSQgqvzFcKIGIrQSfu+193g3TKeRH7joulWFr0ionrXcZA==",
-      "path": "microsoft.visualstudio.web.codegeneration.core/10.0.2",
-      "hashPath": "microsoft.visualstudio.web.codegeneration.core.10.0.2.nupkg.sha512"
+      "sha512": "sha512-wXm6FBFgDuYk1VbxZIjI5ZAG9Vgee3rpt3L4XNaAzuFHyOrbI4ga8xS9rEL2EjAWj71F1MpGpc9i37Tgoi11Qg==",
+      "path": "microsoft.visualstudio.web.codegeneration.core/10.0.3",
+      "hashPath": "microsoft.visualstudio.web.codegeneration.core.10.0.3.nupkg.sha512"
     },
-    "Microsoft.VisualStudio.Web.CodeGeneration.Design/10.0.2": {
+    "Microsoft.VisualStudio.Web.CodeGeneration.Design/10.0.3": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-pAO/U3tr7wlUJ5QkAuO+AI0qNm7BJGoT4FaLqIAe8fIZW0Ezn2/d0bLIMKkLzWDu+wFHf/s+HlAhqQMyhtP9Cg==",
-      "path": "microsoft.visualstudio.web.codegeneration.design/10.0.2",
-      "hashPath": "microsoft.visualstudio.web.codegeneration.design.10.0.2.nupkg.sha512"
+      "sha512": "sha512-gEir7octtFeDqQYJdAnqeYgNZJhMvrd10gTtaSSiHy7iTkhgaIw9qcaNKhpyglWR3HQtVnG95IRKn5v89HB33A==",
+      "path": "microsoft.visualstudio.web.codegeneration.design/10.0.3",
+      "hashPath": "microsoft.visualstudio.web.codegeneration.design.10.0.3.nupkg.sha512"
     },
-    "Microsoft.VisualStudio.Web.CodeGeneration.EntityFrameworkCore/10.0.2": {
+    "Microsoft.VisualStudio.Web.CodeGeneration.EntityFrameworkCore/10.0.3": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-NLA44g44cU6god5zxNPycqYFuttIAFpc4pZpPFO9HtV9smm9fYqhMIvfRlsiVKNXelI8AwtDUPJbsCXvwCyOgw==",
-      "path": "microsoft.visualstudio.web.codegeneration.entityframeworkcore/10.0.2",
-      "hashPath": "microsoft.visualstudio.web.codegeneration.entityframeworkcore.10.0.2.nupkg.sha512"
+      "sha512": "sha512-Pb2fNWdHzeoSXqJlAO4sN2OxbEjrJyqsdb+rhCDJbuHyva/qM0mDuEDBXsHlI0XxUKvn2V82gGpuLN2JsROeuQ==",
+      "path": "microsoft.visualstudio.web.codegeneration.entityframeworkcore/10.0.3",
+      "hashPath": "microsoft.visualstudio.web.codegeneration.entityframeworkcore.10.0.3.nupkg.sha512"
     },
-    "Microsoft.VisualStudio.Web.CodeGeneration.Templating/10.0.2": {
+    "Microsoft.VisualStudio.Web.CodeGeneration.Templating/10.0.3": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-9avhpmX70AhFtLgR8e3fBxJ6ynQuhDbDVZ6OkHkDYD4AT0VT39AXL1wXlB5f36HuDQ9T9RS5yc+JN8iyKlMoOg==",
-      "path": "microsoft.visualstudio.web.codegeneration.templating/10.0.2",
-      "hashPath": "microsoft.visualstudio.web.codegeneration.templating.10.0.2.nupkg.sha512"
+      "sha512": "sha512-nCTtsNYkUOfRsVQ+J/KdUDK/x1Si0vILBO+5sptykIYZ1Wlqo+sKiul9l5iKw3/IBX4yK1Sq1satJnE/KRjv3Q==",
+      "path": "microsoft.visualstudio.web.codegeneration.templating/10.0.3",
+      "hashPath": "microsoft.visualstudio.web.codegeneration.templating.10.0.3.nupkg.sha512"
     },
-    "Microsoft.VisualStudio.Web.CodeGeneration.Utils/10.0.2": {
+    "Microsoft.VisualStudio.Web.CodeGeneration.Utils/10.0.3": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-FmiduaP4N+4EfST18OWHcx//g6Yv3wcpf8dTWbaZZ3ZVjOWoEEnIeCr1C4Yo9w/6MO0HnZB6Z0YScU5hi2yzjA==",
-      "path": "microsoft.visualstudio.web.codegeneration.utils/10.0.2",
-      "hashPath": "microsoft.visualstudio.web.codegeneration.utils.10.0.2.nupkg.sha512"
+      "sha512": "sha512-0iiuC+37cnAuRpDa8QOPUKj/WBdmitS1misitNxGQnIHtCvfo9lki+IlRMZRnTRRX2QSGsaPQzT217Xd3ASqJQ==",
+      "path": "microsoft.visualstudio.web.codegeneration.utils/10.0.3",
+      "hashPath": "microsoft.visualstudio.web.codegeneration.utils.10.0.3.nupkg.sha512"
     },
-    "Microsoft.VisualStudio.Web.CodeGenerators.Mvc/10.0.2": {
+    "Microsoft.VisualStudio.Web.CodeGenerators.Mvc/10.0.3": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-JQcdTUracjvpN2zzHLhpGuqWqeZJzV08q0us960GRi4EN+3H8/CvE4D6+PzS+mD2eapf6i4DjPQljg9oi+R0+A==",
-      "path": "microsoft.visualstudio.web.codegenerators.mvc/10.0.2",
-      "hashPath": "microsoft.visualstudio.web.codegenerators.mvc.10.0.2.nupkg.sha512"
+      "sha512": "sha512-xwRkQdIAY3kdELNd0O2kO2jRs/Vsgrr5GpDwlRE8xGgx6r2kyTknPf5UUEVmAB8qC3TlArnqzQIXnaDuZuv4BQ==",
+      "path": "microsoft.visualstudio.web.codegenerators.mvc/10.0.3",
+      "hashPath": "microsoft.visualstudio.web.codegenerators.mvc.10.0.3.nupkg.sha512"
     },
     "Mono.TextTemplating/3.0.0": {
       "type": "package",
@@ -2857,7 +2884,17 @@
       "path": "system.security.cryptography.protecteddata/9.0.11",
       "hashPath": "system.security.cryptography.protecteddata.9.0.11.nupkg.sha512"
     },
+    "HotelListingApiApplication/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
     "HotelListingApiCommon/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "HotelListingApiDomain/1.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

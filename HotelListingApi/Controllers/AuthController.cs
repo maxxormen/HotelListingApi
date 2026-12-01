@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
-using HotelListingApi.DTOs.Auth;
-using HotelListingApi.Contracts;
+using HotelListingApiApplication.DTOs.Auth;
+using HotelListingApiApplication.Contracts;
 
 namespace HotelListingApi.Controllers;
 

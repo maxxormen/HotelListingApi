@@ -3,7 +3,7 @@ using Microsoft.Extensions.Options;
 using System.Text.Encodings.Web;
 using System.Text;
 using System.Security.Claims;
-using HotelListingApi.Data;
+using HotelListingApiDomain.Data;
 using Microsoft.AspNetCore.Identity;
 
 namespace HotelListingApi.Handlers;

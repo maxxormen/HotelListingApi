@@ -1,8 +1,8 @@
-using HotelListingApi.Data;
-using HotelListingApi.Services;
-using HotelListingApi.MappingProfiles;
+using HotelListingApiDomain.Data;
+using HotelListingApiApplication.Services;
+using HotelListingApiApplication.MappingProfiles;
 using Microsoft.EntityFrameworkCore;
-using HotelListingApi.Contracts;
+using HotelListingApiApplication.Contracts;
 using HotelListingApiCommon.Constants;
 using Microsoft.AspNetCore.Authentication;
 using HotelListingApi.Handlers;
@@ -11,6 +11,7 @@ using Microsoft.IdentityModel.Tokens;
 using System.Text;
 using Microsoft.AspNetCore.Identity;
 using System.Reflection;
+using HotelListingApiCommon.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -30,6 +31,16 @@ builder.Services.AddHttpContextAccessor();
 
 builder.Services.AddAuthorization();
 
+builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("JwtSettings"));
+var jwtSettings = builder.Configuration.GetSection("JwtSettings").Get<JwtSettings>() ?? new JwtSettings();
+
+// might need to remove the other two checks later
+
+if (string.IsNullOrEmpty(jwtSettings.Key) || string.IsNullOrEmpty(jwtSettings.Issuer) || string.IsNullOrEmpty(jwtSettings.Audience))
+{
+    throw new InvalidOperationException("JWT settings are not properly configured in appsettings.json.");
+}
+
 builder.Services.AddAuthentication(options =>
 {
     options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
@@ -44,10 +55,10 @@ builder.Services.AddAuthentication(options =>
             ValidateAudience = true,
             ValidateLifetime = true,
             ValidateIssuerSigningKey = true,
-            ValidIssuer = builder.Configuration["JwtSettings:Issuer"],
-            ValidAudience = builder.Configuration["JwtSettings:Audience"],
+            ValidIssuer = jwtSettings.Issuer,
+            ValidAudience = jwtSettings.Audience,
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(
-                builder.Configuration["JwtSettings:Key"])),
+                jwtSettings.Key)),
                 ClockSkew = TimeSpan.Zero
         };
     })
@@ -60,7 +71,7 @@ builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IBookingService, BookingService>();
 builder.Services.AddScoped<IApiKeyValidatorService, ApiKeyValidatorService>();
 
-builder.Services.AddAutoMapper(cfg => { }, Assembly.GetExecutingAssembly());
+builder.Services.AddAutoMapper(cfg => { }, typeof(HotelMappingProfile).Assembly);
 
 builder.Services.AddControllers();
 // Theres also optional .AddJsonOptions (seen on 3:26 lesson 140)
