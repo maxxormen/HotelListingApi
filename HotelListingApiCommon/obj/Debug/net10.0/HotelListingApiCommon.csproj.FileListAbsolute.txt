@@ -21,3 +21,4 @@ C:\Users\User\Desktop\COURSES\ASP.NET Core API\HotelListingApi\HotelListingApiCo
 C:\Users\User\Desktop\COURSES\ASP.NET Core API\HotelListingApi\HotelListingApiCommon\obj\Debug\net10.0\refint\HotelListingApiCommon.dll
 C:\Users\User\Desktop\COURSES\ASP.NET Core API\HotelListingApi\HotelListingApiCommon\obj\Debug\net10.0\HotelListingApiCommon.pdb
 C:\Users\User\Desktop\COURSES\ASP.NET Core API\HotelListingApi\HotelListingApiCommon\obj\Debug\net10.0\ref\HotelListingApiCommon.dll
+C:\Users\User\Desktop\COURSES\ASP.NET Core API\HotelListingApi\HotelListingApiCommon\obj\Debug\net10.0\HotelListingApiCommon.csproj.AssemblyReference.cache

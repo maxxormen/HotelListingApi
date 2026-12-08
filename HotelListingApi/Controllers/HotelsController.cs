@@ -1,7 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
 using HotelListingApiApplication.DTOs.Hotel;
 using HotelListingApiApplication.Contracts;
-using HotelListingApiCommon.Results;
+using HotelListingApiCommon.Models.Paging;
+using HotelListingApiCommon.Models.Paging.Extensions;
 
 namespace HotelListingApi.Controllers;
 
@@ -17,9 +18,9 @@ public class HotelsController : BaseApiController
     }
 
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<GetHotelsDto>>> GetHotels()
+    public async Task<ActionResult<PagedResult<GetHotelsDto>>> GetHotels([FromQuery] PaginationParameters paginationParameters)
     {
-        var result = await hotelService.GetHotelsAsync();
+        var result = await hotelService.GetHotelsAsync(paginationParameters);
         return ToActionResult(result);
     }
 

@@ -6,13 +6,16 @@ using Microsoft.EntityFrameworkCore;
 using AutoMapper;
 using AutoMapper.QueryableExtensions;
 using HotelListingApiCommon.Constants;
+using HotelListingApiCommon.Models.Paging;
+using HotelListingApiCommon.Models.Paging.Extensions;
 
 namespace HotelListingApiApplication.Services;
 
 public class BookingService(HotelListingDbContext context, IUserService userService,
     IMapper mapper) : IBookingService
 {
-    public async Task<Result<IEnumerable<GetBookingDto>>> GetBookingsForHotelAsync(int id)
+    public async Task<Result<PagedResult<GetBookingDto>>> GetBookingsForHotelAsync(int id,
+        PaginationParameters paginationParameters)
     {
         var userId = userService.UserId;
 
@@ -21,7 +24,7 @@ public class BookingService(HotelListingDbContext context, IUserService userServ
 
         if (hotelAdmin is null)
         {
-            return Result<IEnumerable<GetBookingDto>>.Failure(new Error
+            return Result<PagedResult<GetBookingDto>>.Failure(new Error
             {
                 Code = ErrorCodes.Forbid,
                 Description = "You are not an admin for this hotel."
@@ -32,7 +35,7 @@ public class BookingService(HotelListingDbContext context, IUserService userServ
 
         if (!hotelExists)
         {
-            return Result<IEnumerable<GetBookingDto>>.Failure(new Error
+            return Result<PagedResult<GetBookingDto>>.Failure(new Error
             {
                 Code = ErrorCodes.NotFound,
                 Description = $"Hotel with id {id} not found."
@@ -43,12 +46,13 @@ public class BookingService(HotelListingDbContext context, IUserService userServ
             .Where(b => b.HotelId == id)
             .OrderBy(b => b.CheckIn)
             .ProjectTo<GetBookingDto>(mapper.ConfigurationProvider)
-            .ToListAsync();
+            .ToPagedResultAsync(paginationParameters);
 
-        return Result<IEnumerable<GetBookingDto>>.Success(bookings);
+        return Result<PagedResult<GetBookingDto>>.Success(bookings);
     }
 
-    public async Task<Result<IEnumerable<GetBookingDto>>> GetUserBookingsForHotelAsync(int hotelId)
+    public async Task<Result<PagedResult<GetBookingDto>>> GetUserBookingsForHotelAsync(int hotelId, 
+    PaginationParameters paginationParameters)
     {
         var userId = userService.UserId;
 
@@ -56,7 +60,7 @@ public class BookingService(HotelListingDbContext context, IUserService userServ
 
         if (!hotelExists)
         {
-            return Result<IEnumerable<GetBookingDto>>.Failure(new Error
+            return Result<PagedResult<GetBookingDto>>.Failure(new Error
             {
                 Code = ErrorCodes.NotFound,
                 Description = $"Hotel with id {hotelId} not found."
@@ -67,9 +71,9 @@ public class BookingService(HotelListingDbContext context, IUserService userServ
             .Where(b => b.HotelId == hotelId && b.UserId == userId)
             .OrderBy(b => b.CheckIn)
             .ProjectTo<GetBookingDto>(mapper.ConfigurationProvider)
-            .ToListAsync();
+            .ToPagedResultAsync(paginationParameters);
 
-        return Result<IEnumerable<GetBookingDto>>.Success(bookings);
+        return Result<PagedResult<GetBookingDto>>.Success(bookings);
     }
 
     public async Task<Result<GetBookingDto>> CreateBookingAsync(CreateBookingDto bookingDto)

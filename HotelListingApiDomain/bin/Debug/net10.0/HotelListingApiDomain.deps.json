@@ -656,6 +656,9 @@
         }
       },
       "HotelListingApiCommon/1.0.0": {
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore.SqlServer": "10.0.12"
+        },
         "runtime": {
           "HotelListingApiCommon.dll": {
             "assemblyVersion": "1.0.0.0",

@@ -7,12 +7,14 @@ using HotelListingApiCommon.Constants;
 using HotelListingApiApplication.DTOs.Hotel;
 using AutoMapper.QueryableExtensions;
 using HotelListingApiCommon.Results;
+using HotelListingApiCommon.Models.Paging;
+using HotelListingApiCommon.Models.Paging.Extensions;
 
 namespace HotelListingApiApplication.Services;
 
 public class HotelService(HotelListingDbContext context, IMapper mapper) : IHotelService
 {
-    public async Task<Result<IEnumerable<GetHotelsDto>>> GetHotelsAsync()
+    public async Task<Result<PagedResult<GetHotelsDto>>> GetHotelsAsync(PaginationParameters paginationParameters)
     {
         var hotels = await context.Hotels
             .Include(h => h.Country)
@@ -23,9 +25,9 @@ public class HotelService(HotelListingDbContext context, IMapper mapper) : IHote
                 h.Rating,
                 h.CountryId
             ))
-            .ToListAsync();
+            .ToPagedResultAsync(paginationParameters);
 
-        return Result<IEnumerable<GetHotelsDto>>.Success(hotels);
+        return Result<PagedResult<GetHotelsDto>>.Success(hotels);
     }
 
     public async Task<Result<GetHotelDto?>> GetHotelAsync(int id)

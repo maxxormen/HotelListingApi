@@ -7,6 +7,8 @@ using HotelListingApiCommon.Constants;
 using HotelListingApiCommon.Results;
 using AutoMapper;
 using AutoMapper.QueryableExtensions;
+using HotelListingApiCommon.Models.Paging;
+using HotelListingApiCommon.Models.Paging.Extensions;
 
 namespace HotelListingApiApplication.Services;
 
@@ -21,7 +23,27 @@ public class CountryService(HotelListingDbContext context, IMapper mapper) : ICo
         return Result<IEnumerable<GetCountriesDto>>.Success(countries);
     }
 
-    public async Task<Result<GetCountryDto?>> GetCountryAsync(int id)
+    public async Task<Result<PagedResult<GetHotelDto>>> GetCountryHotelsAsync(int countryId, PaginationParameters paginationParameters)
+    {
+        var exists = await CountryExistsAsync(countryId);
+        if (!exists)
+        {
+            return Result<PagedResult<GetHotelDto>>.Failure(
+                new Error(ErrorCodes.NotFound, $"Country '{countryId}' could not be found")
+            );
+        }
+
+        var query = context.Hotels
+            .Where(h => h.CountryId == countryId)
+            .OrderBy(h => h.Name)
+            .ProjectTo<GetHotelDto>(mapper.ConfigurationProvider);
+
+        var paged = await query.ToPagedResultAsync(paginationParameters);
+
+        return Result<PagedResult<GetHotelDto>>.Success(paged);
+    }
+
+    public async Task<Result<GetCountryDto?>> GetCountryAsync(int id, PaginationParameters paginationParameters)
     {
         try
         {

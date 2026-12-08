@@ -1,0 +1,7 @@
+Creating a New Migration - Example
+
+dotnet ef migrations add AddUserProfileFields --project HotelListing.Api.Domain --startup-project HotelListing.Api --context HotelListingDbContext
+
+Update Database - Example
+
+dotnet ef database update --project HotelListing.Api.Domain --startup-project HotelListing.Api --context HotelListingDbContext

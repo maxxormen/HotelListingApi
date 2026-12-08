@@ -1,11 +1,12 @@
 using HotelListingApiApplication.DTOs.Hotel;
 using HotelListingApiCommon.Results;
+using HotelListingApiCommon.Models.Paging;
 
 namespace HotelListingApiApplication.Contracts;
 
 public interface IHotelService
 {
-    Task<Result<IEnumerable<GetHotelsDto>>> GetHotelsAsync();
+    Task<Result<PagedResult<GetHotelsDto>>> GetHotelsAsync(PaginationParameters paginationParameters);
     Task<Result<GetHotelDto?>> GetHotelAsync(int id);
     Task<Result> UpdateHotelAsync(int id, UpdateHotelDto hotelDto);
     Task<Result<GetHotelDto>> CreateHotelAsync(CreateHotelDto hotelDto);

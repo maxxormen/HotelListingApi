@@ -6,6 +6,8 @@ using HotelListingApiApplication.Contracts;
 using HotelListingApiCommon.Results;
 using HotelListingApiCommon.Constants;
 using Microsoft.AspNetCore.Authorization;
+using HotelListingApiCommon.Models.Paging;
+using HotelListingApiApplication.DTOs.Hotel;
 
 namespace HotelListingApi.Controllers;
 
@@ -28,12 +30,23 @@ public class CountriesController : BaseApiController
         return ToActionResult(result);
     }
 
+    // GET: api/Countries/{id}/hotels
+    [HttpGet("{countryId:int}/hotels")]
+    [Authorize]
+    public async Task<ActionResult<PagedResult<GetHotelDto>>> GetCountries(
+        [FromBody] int countryId,
+        [FromQuery] PaginationParameters paginationParameters)
+    {
+        var result = await countryService.GetCountryHotelsAsync(countryId, paginationParameters);
+        return ToActionResult(result);
+    }
+
     // GET: api/Countries/5
     [HttpGet("{id}")]
     [Authorize(Roles = RoleNames.Administrator)]
-    public async Task<ActionResult<GetCountryDto?>> GetCountry(int id)
+    public async Task<ActionResult<GetCountryDto?>> GetCountry(int id, [FromQuery] PaginationParameters paginationParameters)
     {
-        var result = await countryService.GetCountryAsync(id);
+        var result = await countryService.GetCountryAsync(id, paginationParameters);
         return ToActionResult(result);
     }
 
