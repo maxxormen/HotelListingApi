@@ -6,8 +6,10 @@ using Microsoft.EntityFrameworkCore;
 using AutoMapper;
 using AutoMapper.QueryableExtensions;
 using HotelListingApiCommon.Constants;
+using HotelListingApiCommon.Enums;
 using HotelListingApiCommon.Models.Paging;
 using HotelListingApiCommon.Models.Paging.Extensions;
+using HotelListingApiCommon.Models.Filtering;
 
 namespace HotelListingApiApplication.Services;
 
@@ -15,7 +17,8 @@ public class BookingService(HotelListingDbContext context, IUserService userServ
     IMapper mapper) : IBookingService
 {
     public async Task<Result<PagedResult<GetBookingDto>>> GetBookingsForHotelAsync(int id,
-        PaginationParameters paginationParameters)
+        PaginationParameters paginationParameters,
+        BookingFilterParameters filters)
     {
         var userId = userService.UserId;
 
@@ -42,9 +45,10 @@ public class BookingService(HotelListingDbContext context, IUserService userServ
             });
         }
 
-        var bookings = await context.Bookings
+        var query = ApplyFilters(id, filters);
+
+        var bookings = await query
             .Where(b => b.HotelId == id)
-            .OrderBy(b => b.CheckIn)
             .ProjectTo<GetBookingDto>(mapper.ConfigurationProvider)
             .ToPagedResultAsync(paginationParameters);
 
@@ -52,7 +56,8 @@ public class BookingService(HotelListingDbContext context, IUserService userServ
     }
 
     public async Task<Result<PagedResult<GetBookingDto>>> GetUserBookingsForHotelAsync(int hotelId, 
-    PaginationParameters paginationParameters)
+    PaginationParameters paginationParameters,
+    BookingFilterParameters filters)
     {
         var userId = userService.UserId;
 
@@ -67,9 +72,10 @@ public class BookingService(HotelListingDbContext context, IUserService userServ
             });
         }
     
-        var bookings = await context.Bookings
+        var query = ApplyFilters(hotelId, filters);
+
+        var bookings = await query
             .Where(b => b.HotelId == hotelId && b.UserId == userId)
-            .OrderBy(b => b.CheckIn)
             .ProjectTo<GetBookingDto>(mapper.ConfigurationProvider)
             .ToPagedResultAsync(paginationParameters);
 
@@ -340,5 +346,70 @@ public class BookingService(HotelListingDbContext context, IUserService userServ
         }
 
         return await query.AnyAsync();
+    }
+
+    public IQueryable<Booking> ApplyFilters(int hotelId, BookingFilterParameters filters)
+    {
+        if (filters is null)
+        {
+            return context.Bookings.Where(b => b.HotelId == hotelId);
+        }
+
+        var query = context.Bookings.Where(b => b.HotelId == hotelId);
+        if (filters.Status.HasValue)
+        {
+            query = query.Where(b => b.Status == filters.Status.Value);
+        }
+        if (filters.CheckInFrom.HasValue)
+        {
+            query = query.Where(b => b.CheckIn >= filters.CheckInFrom.Value);
+        }
+        if (filters.CheckOutFrom.HasValue)
+        {
+            query = query.Where(b => b.CheckOut >= filters.CheckOutFrom.Value);
+        }
+        if (filters.CheckInTo.HasValue)
+        {
+            query = query.Where(b => b.CheckIn <= filters.CheckInTo.Value);
+        }
+        if (filters.CheckOutTo.HasValue)
+        {
+            query = query.Where(b => b.CheckOut <= filters.CheckOutTo.Value);
+        }
+        if (filters.MinPrice.HasValue)
+        {
+            query = query.Where(b => b.TotalPrice >= filters.MinPrice.Value);
+        }
+        if (filters.MaxPrice.HasValue)
+        {
+            query = query.Where(b => b.TotalPrice <= filters.MaxPrice.Value);
+        }
+        if (filters.MinGuests.HasValue)
+        {
+            query = query.Where(b => b.Guests >= filters.MinGuests.Value);
+        }
+        if (filters.MaxGuests.HasValue)
+        {
+            query = query.Where(b => b.Guests <= filters.MaxGuests.Value);
+        }
+        if (filters.CreatedAfter.HasValue)
+        {
+            query = query.Where(b => b.CreatedAtUtc >= filters.CreatedAfter.Value);
+        }
+        if (filters.CreatedBefore.HasValue)
+        {
+            query = query.Where(b => b.CreatedAtUtc <= filters.CreatedBefore.Value);
+        }
+
+        query = filters.SortBy?.ToLower() switch
+        {
+            "checkin" => filters.IsSortDescending ? query.OrderByDescending(b => b.CheckIn) : query.OrderBy(b => b.CheckIn),
+            "checkout" => filters.IsSortDescending ? query.OrderByDescending(b => b.CheckOut) : query.OrderBy(b => b.CheckOut),
+            "price" => filters.IsSortDescending ? query.OrderByDescending(b => b.TotalPrice) : query.OrderBy(b => b.TotalPrice),
+            "created" => filters.IsSortDescending ? query.OrderByDescending(b => b.CreatedAtUtc) : query.OrderBy(b => b.CreatedAtUtc),
+            _ => query.OrderBy(b => b.CheckIn)
+        };
+
+        return query;
     }
 }

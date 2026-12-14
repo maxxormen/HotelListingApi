@@ -1,3 +1,5 @@
+using HotelListingApiCommon.Enums;
+
 namespace HotelListingApiDomain.Data;
 
 public class Booking
@@ -14,11 +16,4 @@ public class Booking
     public DateTime CreatedAtUtc { get; set; } = DateTime.UtcNow;
     public DateTime UpdatedAtUtc { get; set; } = DateTime.UtcNow;
     public BookingStatus Status { get; set; } = BookingStatus.Pending;
-}
-
-public enum BookingStatus
-{
-    Pending = 0,
-    Confirmed = 1,
-    Cancelled = 2
 }

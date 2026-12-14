@@ -9,41 +9,81 @@ using AutoMapper;
 using AutoMapper.QueryableExtensions;
 using HotelListingApiCommon.Models.Paging;
 using HotelListingApiCommon.Models.Paging.Extensions;
+using HotelListingApiCommon.Models.Filtering;
 
 namespace HotelListingApiApplication.Services;
 
 public class CountryService(HotelListingDbContext context, IMapper mapper) : ICountryService
 {
-    public async Task<Result<IEnumerable<GetCountriesDto>>> GetCountriesAsync()
+    public async Task<Result<IEnumerable<GetCountriesDto>>> GetCountriesAsync(CountryFilterParameters? filters)
     {
-        var countries = await context.Countries
-        .Select(c => new GetCountriesDto(c.CountryId, c.Name, c.ShortName))
-        .ToListAsync();
+        var query = context.Countries.AsQueryable();
+
+        if (filters != null)
+        {
+            if (!string.IsNullOrWhiteSpace(filters.Search))
+            {
+                var term = filters.Search.ToLower().Trim();
+                query = query.Where(c => EF.Functions.Like(c.Name.ToLower(), $"%{term}%") 
+                    || EF.Functions.Like(c.ShortName.ToLower(), $"%{term}%"));
+            }
+        }
+
+        var countries = await query
+            .OrderBy(c => c.Name)
+            .Select(c => new GetCountriesDto(c.CountryId, c.Name, c.ShortName))
+            .ToListAsync();
 
         return Result<IEnumerable<GetCountriesDto>>.Success(countries);
     }
 
-    public async Task<Result<PagedResult<GetHotelDto>>> GetCountryHotelsAsync(int countryId, PaginationParameters paginationParameters)
+    public async Task<Result<GetCountryHotelsDto>> GetCountryHotelsAsync(int countryId, PaginationParameters paginationParameters, CountryFilterParameters filters)
     {
         var exists = await CountryExistsAsync(countryId);
         if (!exists)
         {
-            return Result<PagedResult<GetHotelDto>>.Failure(
+            return Result<GetCountryHotelsDto>.Failure(
                 new Error(ErrorCodes.NotFound, $"Country '{countryId}' could not be found")
             );
         }
 
-        var query = context.Hotels
+        var countryName = await context.Countries
+            .Where(c => c.CountryId == countryId)
+            .Select(c => c.Name)
+            .SingleAsync();
+
+        var hotelsQuery = context.Hotels
             .Where(h => h.CountryId == countryId)
-            .OrderBy(h => h.Name)
-            .ProjectTo<GetHotelDto>(mapper.ConfigurationProvider);
+            .AsQueryable();
 
-        var paged = await query.ToPagedResultAsync(paginationParameters);
+        if (!string.IsNullOrWhiteSpace(filters.Search))
+        {
+            var term = filters.Search.ToLower().Trim();
+            hotelsQuery = hotelsQuery.Where(h => EF.Functions.Like(h.Name.ToLower(), $"%{term}%"));
+        }
 
-        return Result<PagedResult<GetHotelDto>>.Success(paged);
+        hotelsQuery = filters.SortBy?.ToLower() switch
+        {
+            "name" => filters.IsSortDescending ? hotelsQuery.OrderByDescending(h => h.Name) : hotelsQuery.OrderBy(h => h.Name),
+            "rating" => filters.IsSortDescending ? hotelsQuery.OrderByDescending(h => h.Rating) : hotelsQuery.OrderBy(h => h.Rating),
+            _ => hotelsQuery.OrderBy(h => h.Name)
+        };
+
+        var pagedHotels = await hotelsQuery
+            .ProjectTo<GetHotelSlimDto>(mapper.ConfigurationProvider)
+            .ToPagedResultAsync(paginationParameters);
+
+        var result = new GetCountryHotelsDto
+        {
+            CountryId = countryId,
+            Name = countryName,
+            Hotels = pagedHotels
+        };
+
+        return Result<GetCountryHotelsDto>.Success(result);
     }
 
-    public async Task<Result<GetCountryDto?>> GetCountryAsync(int id, PaginationParameters paginationParameters)
+    public async Task<Result<GetCountryDto?>> GetCountryAsync(int id)
     {
         try
         {

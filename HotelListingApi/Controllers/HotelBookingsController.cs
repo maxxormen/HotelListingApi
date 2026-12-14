@@ -4,6 +4,7 @@ using HotelListingApi.AuthorizationFilters;
 using HotelListingApiApplication.Contracts;
 using HotelListingApiApplication.DTOs.Booking;
 using HotelListingApiCommon.Models.Paging;
+using HotelListingApiCommon.Models.Filtering;
 
 namespace HotelListingApi.Controllers;
 
@@ -16,9 +17,10 @@ public class HotelBookingsController(IBookingService bookingService) : BaseApiCo
     [HotelOrSystemAdmin]
     public async Task<ActionResult<PagedResult<GetBookingDto>>> GetBookings(
         [FromRoute] int hotelId,
-        [FromQuery] PaginationParameters paginationParameters)
+        [FromQuery] PaginationParameters paginationParameters,
+        [FromQuery] BookingFilterParameters filters)
     {
-        var result = await bookingService.GetBookingsForHotelAsync(hotelId, paginationParameters);
+        var result = await bookingService.GetBookingsForHotelAsync(hotelId, paginationParameters, filters);
         return ToActionResult(result);
     }
 
@@ -26,9 +28,10 @@ public class HotelBookingsController(IBookingService bookingService) : BaseApiCo
     [HotelOrSystemAdmin]
     public async Task<ActionResult<PagedResult<GetBookingDto>>> GetUserBooking(
         [FromRoute] int hotelId,
-        [FromQuery] PaginationParameters paginationParameters)
+        [FromQuery] PaginationParameters paginationParameters,
+        [FromQuery] BookingFilterParameters filters)
     {
-        var result = await bookingService.GetUserBookingsForHotelAsync(hotelId, paginationParameters);
+        var result = await bookingService.GetUserBookingsForHotelAsync(hotelId, paginationParameters, filters);
         return ToActionResult(result);
     }
 

@@ -1,0 +1,81 @@
+@json=application/json
+@host=http://localhost:5298
+@hotelId=2003
+@countryId=2002
+@bookingId=5
+@today={{$localDatetime iso8601}}
+@token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyYTYzNThlMC1jMzI2LTQyODQtYTg3Ni0yN2ZiNzVkOTYzNmEiLCJlbWFpbCI6ImhvdGVsYWRtaW4zQGxvY2FsaG9zdC5jb20iLCJqdGkiOiIwNTg3N2JjYi1kMmQ3LTRkNDgtOTI0ZC0yZTA0YTQ5NGViNmQiLCJuYW1lIjoiSG90ZWwzc2ggQWRtaW5vdmljaCIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IkhvdGVsIEFkbWluIiwiZXhwIjoxNzk3MjA4MTk3LCJpc3MiOiJIb3RlbExpc3RpbmdBcGkiLCJhdWQiOiJIb3RlbExpc3RpbmdBcGlDbGllbnQifQ.UcGRNC-phCPXE5zVMcP3LK2vU9QbeJeMIdm8gEnEdOs
+
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{
+    "email": "hoteladmin3@localhost.com",
+    "password": "P@ssw0rd@123",
+    "firstName" : "Hotel3sh",
+    "lastName" : "Adminovich",
+    "role" : "Hotel Admin",
+    "AssociatedHotelId" : 2003
+}
+###
+
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "hoteladmin3@localhost.com",
+  "password": "P@ssw0rd@123"
+}
+###
+
+# 1. Search on P hotels
+
+GET {{host}}/api/hotels/?search=P
+Accept: application/json
+
+###
+
+# 2. Search on Holiday hotels
+
+GET {{host}}/api/hotels/?search=Holiday&pageSize=5
+Accept: application/json
+
+###
+
+# 3. MaxRating 4.5 Filter
+
+GET {{host}}/api/hotels/?maxRating=4.5&pageSize=5
+Accept: application/json
+
+###
+
+# 4. MinPrice 4.5 Filter
+
+GET {{host}}/api/hotels/?minPrice=4&pageSize=5
+Accept: application/json
+
+###
+
+# 5. Search on P countries  Filter
+
+GET {{host}}/api/countries/?search=P&pageSize=3
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
+
+# 6. Search on a hotels for a country Filter
+
+GET {{host}}/api/countries/{{countryId}}/hotels?search=a&pageSize=3
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
+
+# 7. Search on a hotels for a country Filter
+
+GET {{host}}/api/hotels/{{hotelId}}/bookings?search=a&pageSize=3
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###

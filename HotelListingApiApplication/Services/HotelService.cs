@@ -9,14 +9,65 @@ using AutoMapper.QueryableExtensions;
 using HotelListingApiCommon.Results;
 using HotelListingApiCommon.Models.Paging;
 using HotelListingApiCommon.Models.Paging.Extensions;
+using HotelListingApiCommon.Models.Filtering;
 
 namespace HotelListingApiApplication.Services;
 
 public class HotelService(HotelListingDbContext context, IMapper mapper) : IHotelService
 {
-    public async Task<Result<PagedResult<GetHotelsDto>>> GetHotelsAsync(PaginationParameters paginationParameters)
+    public async Task<Result<PagedResult<GetHotelsDto>>> GetHotelsAsync(
+        PaginationParameters paginationParameters, HotelFilterParameters? filters)
     {
-        var hotels = await context.Hotels
+        var query = context.Hotels.AsQueryable();
+        
+        if (filters != null)
+        {
+            if (filters.CountryId.HasValue)
+            {
+                query = query.Where(h => h.CountryId == filters.CountryId);
+            }
+
+            if (filters.MinRating.HasValue)
+            {
+                query = query.Where(h => h.Rating >= filters.MinRating);
+            }
+
+            if (filters.MaxRating.HasValue)
+            {
+                query = query.Where(h => h.Rating <= filters.MaxRating);
+            }
+
+            if (filters.MinPrice.HasValue)
+            {
+                query = query.Where(h => h.PerNightRate >= filters.MinPrice);
+            }
+
+            if (filters.MaxPrice.HasValue)
+            {
+                query = query.Where(h => h.PerNightRate <= filters.MaxPrice);
+            }
+
+            if (!string.IsNullOrWhiteSpace(filters.Location))
+            {
+                query = query.Where(h => h.Address.Contains(filters.Location));
+            }
+
+            if (!string.IsNullOrWhiteSpace(filters.Search))
+            {
+                query = query.Where(h => h.Name.Contains(filters.Search)
+                    || h.Address.Contains(filters.Search));
+            }
+
+            query = filters.SortBy?.ToLower() switch
+            {
+                "name" => filters.IsSortDescending ? query.OrderByDescending(h => h.Name) : query.OrderBy(h => h.Name),
+                "rating" => filters.IsSortDescending ? query.OrderByDescending(h => h.Rating) : query.OrderBy(h => h.Rating),
+                "price" => filters.IsSortDescending ? query.OrderByDescending(h => h.PerNightRate) : query.OrderBy(h => h.PerNightRate),
+                _ => query.OrderBy(h => h.Name)
+            };
+        }
+
+        var hotels = await query
             .Include(h => h.Country)
             .Select(h => new GetHotelsDto(
                 h.Id,
