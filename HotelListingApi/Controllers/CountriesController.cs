@@ -1,14 +1,12 @@
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using HotelListingApiDomain.Data;
 using HotelListingApiApplication.DTOs.Country;
 using HotelListingApiApplication.Contracts;
-using HotelListingApiCommon.Results;
 using HotelListingApiCommon.Constants;
 using Microsoft.AspNetCore.Authorization;
 using HotelListingApiCommon.Models.Paging;
-using HotelListingApiApplication.DTOs.Hotel;
 using HotelListingApiCommon.Models.Filtering;
+using Microsoft.AspNetCore.JsonPatch;
 
 namespace HotelListingApi.Controllers;
 
@@ -54,7 +52,6 @@ public class CountriesController : BaseApiController
     }
 
     // PUT: api/Countries/5
-    // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPut("{id}")]
     [Authorize(Roles = RoleNames.Administrator)]
     public async Task<ActionResult> PutCountry(int id, UpdateCountryDto countryDto)
@@ -63,8 +60,20 @@ public class CountriesController : BaseApiController
         return ToActionResult(result);
     }
 
+    [HttpPatch("{id}")]
+    [Authorize(Roles = RoleNames.Administrator)]
+    public async Task<ActionResult> PatchCountry(int id, JsonPatchDocument<UpdateCountryDto> patchDoc)
+    {
+        if (patchDoc == null)
+        {
+            return BadRequest("Patch document is required");
+        }
+
+        var result = await countryService.PatchCountryAsync(id, patchDoc);
+        return ToActionResult(result);
+    }
+
     // POST: api/Countries
-    // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPost]
     [Authorize(Roles = RoleNames.Administrator)]
     public async Task<ActionResult<Country>> PostCountry(CreateCountryDto countryDto)

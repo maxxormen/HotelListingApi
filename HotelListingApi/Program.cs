@@ -73,7 +73,13 @@ builder.Services.AddScoped<IApiKeyValidatorService, ApiKeyValidatorService>();
 
 builder.Services.AddAutoMapper(cfg => { }, typeof(HotelMappingProfile).Assembly);
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddNewtonsoftJson()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.ReferenceHandler 
+        = System.Text.Json.Serialization.ReferenceHandler.IgnoreCycles;
+    });
 // Theres also optional .AddJsonOptions (seen on 3:26 lesson 140)
 builder.Services.AddOpenApi();
 

@@ -13,6 +13,10 @@ public class CountryMappingProfile : Profile
         CreateMap<Country, GetCountryDto>();
         CreateMap<CreateCountryDto, Country>();
         CreateMap<UpdateCountryDto, Country>();
+        CreateMap<Country, UpdateCountryDto>()
+            .ForMember(d => d.CountryId, opt => opt.MapFrom(src => src.CountryId))
+            .ReverseMap()
+            .ForMember(d => d.CountryId, opt => opt.MapFrom(src => src.CountryId));
     }
 }
 

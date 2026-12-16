@@ -10,6 +10,7 @@ using AutoMapper.QueryableExtensions;
 using HotelListingApiCommon.Models.Paging;
 using HotelListingApiCommon.Models.Paging.Extensions;
 using HotelListingApiCommon.Models.Filtering;
+using Microsoft.AspNetCore.JsonPatch;
 
 namespace HotelListingApiApplication.Services;
 
@@ -184,5 +185,35 @@ public class CountryService(HotelListingDbContext context, IMapper mapper) : ICo
     {
         return await context.Countries
             .AnyAsync(e => e.Name.ToLower().Trim() == name.ToLower().Trim());
+    }
+
+    public async Task<Result> PatchCountryAsync(int id, JsonPatchDocument<UpdateCountryDto> patchDoc)
+    {
+        var country = await context.Countries.FindAsync(id);
+        if (country == null)
+        {
+            return Result.NotFound(new Error(ErrorCodes.NotFound, $"Country '{id}' could not be found"));
+        }
+
+        var countryToPatch = mapper.Map<UpdateCountryDto>(country);
+        patchDoc.ApplyTo(countryToPatch);
+
+        if (countryToPatch.CountryId != id)
+        {
+            return Result.BadRequest(new Error(ErrorCodes.Validation, $"Cannot modify the id field"));
+        }
+
+        var duplicateExists = await context.Countries
+            .AnyAsync(c => c.Name.ToLower().Trim() == countryToPatch.Name.ToLower().Trim() && c.CountryId != id);
+        
+        if (duplicateExists)
+        {
+            return Result.Failure(new Error(ErrorCodes.Conflict, "A country with the same name already exists."));
+        }
+
+        mapper.Map(countryToPatch, country);
+        await context.SaveChangesAsync();
+
+        return Result.Success();
     }
 }

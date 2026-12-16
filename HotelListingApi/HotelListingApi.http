@@ -1,5 +1,7 @@
 @HotelListingApi_HostAddress = http://localhost:5298
 @apiKey=dXNlcjFAbG9jYWxob3N0LmNvbTpQQHNzdzByZEAxMjM=
+@token = ""
+
 ###
 
 // Hotel http requests
@@ -81,6 +83,23 @@ Content-Type: application/json
 }
 
 ###
+
+PATCH {{HotelListingApi_HostAddress}}/api/countries/{{countryId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json-patch+json
+
+[
+    {
+        "op": "replace",
+        "path": "/name",
+        "value": "Jamaica Updated"
+    },
+    {
+        "op": "replace",
+        "path": "/shortName",
+        "value": "JM Updated"
+    }
+]
 
 // Authentification requests
 

@@ -1,8 +1,8 @@
 using HotelListingApiApplication.DTOs.Country;
 using HotelListingApiCommon.Results;
 using HotelListingApiCommon.Models.Paging;
-using HotelListingApiApplication.DTOs.Hotel;
 using HotelListingApiCommon.Models.Filtering;
+using Microsoft.AspNetCore.JsonPatch;
 
 namespace HotelListingApiApplication.Contracts;
 public interface ICountryService
@@ -15,4 +15,5 @@ public interface ICountryService
     Task<Result> DeleteCountryAsync(int id);
     Task<bool> CountryExistsAsync(int id);
     Task<bool> CountryExistsAsync(string name);
+    Task<Result> PatchCountryAsync(int id, JsonPatchDocument<UpdateCountryDto> patchDoc);
 }
