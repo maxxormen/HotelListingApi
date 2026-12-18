@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("HotelListingApiCommon")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7754ba62e12b9aa3558856a0e79872b144983e50")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1fc04e9ca6b04d32bd3e01828bff7be70f499004")]
 [assembly: System.Reflection.AssemblyProductAttribute("HotelListingApiCommon")]
 [assembly: System.Reflection.AssemblyTitleAttribute("HotelListingApiCommon")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

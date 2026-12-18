@@ -31,7 +31,7 @@ public class CountryService(HotelListingDbContext context, IMapper mapper) : ICo
         }
 
         var countries = await query
-            .OrderBy(c => c.Name)
+            .AsNoTracking()
             .Select(c => new GetCountriesDto(c.CountryId, c.Name, c.ShortName))
             .ToListAsync();
 
@@ -95,6 +95,7 @@ public class CountryService(HotelListingDbContext context, IMapper mapper) : ICo
             }
 
             var country = await context.Countries
+                .AsNoTracking()
                 .Where(c => c.CountryId == id)
                 .Include(c => c.Hotels)
                 .ProjectTo<GetCountryDto>(mapper.ConfigurationProvider)
@@ -178,12 +179,12 @@ public class CountryService(HotelListingDbContext context, IMapper mapper) : ICo
 
     public async Task<bool> CountryExistsAsync(int id)
     {
-        return await context.Countries.AnyAsync(e => e.CountryId == id);
+        return await context.Countries.AsNoTracking().AnyAsync(e => e.CountryId == id);
     }
 
     public async Task<bool> CountryExistsAsync(string name)
     {
-        return await context.Countries
+        return await context.Countries.AsNoTracking()
             .AnyAsync(e => e.Name.ToLower().Trim() == name.ToLower().Trim());
     }
 
@@ -203,8 +204,9 @@ public class CountryService(HotelListingDbContext context, IMapper mapper) : ICo
             return Result.BadRequest(new Error(ErrorCodes.Validation, $"Cannot modify the id field"));
         }
 
+        var normalizedName = countryToPatch.Name.ToLower().Trim();
         var duplicateExists = await context.Countries
-            .AnyAsync(c => c.Name.ToLower().Trim() == countryToPatch.Name.ToLower().Trim() && c.CountryId != id);
+            .AsNoTracking().AnyAsync(c => c.Name.ToLower().Trim() == normalizedName && c.CountryId != id);
         
         if (duplicateExists)
         {

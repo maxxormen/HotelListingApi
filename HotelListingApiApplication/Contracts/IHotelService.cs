@@ -13,5 +13,5 @@ public interface IHotelService
     Task<Result<GetHotelDto>> CreateHotelAsync(CreateHotelDto hotelDto);
     Task<Result> DeleteHotelAsync(int id);
     Task<bool> HotelExistsAsync(int id);
-    Task<bool> HotelExistsAsync(string name);
+    Task<bool> HotelExistsAsync(string name, int countryId);
 }

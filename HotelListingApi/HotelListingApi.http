@@ -1,6 +1,6 @@
 @HotelListingApi_HostAddress = http://localhost:5298
 @apiKey=dXNlcjFAbG9jYWxob3N0LmNvbTpQQHNzdzByZEAxMjM=
-@token = ""
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0MWQ3MWU2Zi05ZTk5LTRiY2YtYTMwZC01YzcwYzFhNGEzMmIiLCJlbWFpbCI6InVzZXIxQGxvY2FsaG9zdC5jb20iLCJqdGkiOiJhODY0YzU5OS1kYzAyLTQ1OTgtYmM4ZC1jZjUwMDM3NDJiMDMiLCJuYW1lIjoiQWRtaW4gQWRtaW5vdmljaCIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IkFkbWluaXN0cmF0b3IiLCJleHAiOjE3OTc2MzM2NjksImlzcyI6IkhvdGVsTGlzdGluZ0FwaSIsImF1ZCI6IkhvdGVsTGlzdGluZ0FwaUNsaWVudCJ9.dQ9xwAHy850t6HQd6EXVwtX3JNEewr7EW8onPQcLEo0
 
 ###
 
@@ -49,11 +49,11 @@ Content-Type: application/json
 
 GET {{HotelListingApi_HostAddress}}/api/countries/
 #Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhMThjODRjYS0yODZmLTQwMzEtYTkxMy1hNjhjZTc1ODMzMmQiLCJlbWFpbCI6ImFkbWluY2hpazFAZ21haWwuY29tIiwianRpIjoiNTFkMDZjN2YtYjM3Yi00OTFhLWJjODktNTU3YzViNmQ2OWRiIiwibmFtZSI6IkFkbWluIEFkbWlub3ZpY2giLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJBZG1pbmlzdHJhdG9yIiwiZXhwIjoxNzkyNDQzOTIzLCJpc3MiOiJIb3RlbExpc3RpbmdBcGkiLCJhdWQiOiJIb3RlbExpc3RpbmdBcGlDbGllbnQifQ.YrRP0lqEcSwCQYT4d7043yLFA30AC2JcP8Jr3XJGBCE
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0MWQ3MWU2Zi05ZTk5LTRiY2YtYTMwZC01YzcwYzFhNGEzMmIiLCJlbWFpbCI6InVzZXIxQGxvY2FsaG9zdC5jb20iLCJqdGkiOiIxNGI4OWE4My00NDE4LTQyNTUtYmU4Yi01ZTU4YmRhMGVjNTAiLCJuYW1lIjoiQWRtaW4gQWRtaW5vdmljaCIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IkFkbWluaXN0cmF0b3IiLCJleHAiOjE3OTYxNTEyOTQsImlzcyI6IkhvdGVsTGlzdGluZ0FwaSIsImF1ZCI6IkhvdGVsTGlzdGluZ0FwaUNsaWVudCJ9.kurIfb6tRhNg0KEj56JM4pqcTveyE1wtaesBxI3CFYs
+Authorization: Bearer {{token}}
 
 POST {{HotelListingApi_HostAddress}}/api/countries/
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0MWQ3MWU2Zi05ZTk5LTRiY2YtYTMwZC01YzcwYzFhNGEzMmIiLCJlbWFpbCI6InVzZXIxQGxvY2FsaG9zdC5jb20iLCJqdGkiOiIxNGI4OWE4My00NDE4LTQyNTUtYmU4Yi01ZTU4YmRhMGVjNTAiLCJuYW1lIjoiQWRtaW4gQWRtaW5vdmljaCIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IkFkbWluaXN0cmF0b3IiLCJleHAiOjE3OTYxNTEyOTQsImlzcyI6IkhvdGVsTGlzdGluZ0FwaSIsImF1ZCI6IkhvdGVsTGlzdGluZ0FwaUNsaWVudCJ9.kurIfb6tRhNg0KEj56JM4pqcTveyE1wtaesBxI3CFYs
+Authorization: Bearer {{token}}
 
 {
     "name": "Pozor",
@@ -62,9 +62,9 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0MWQ3MWU2Z
 
 ###
 
-@countryId=2004
+@countryId=2002
 DELETE {{HotelListingApi_HostAddress}}/api/countries/{{countryId}}
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0MWQ3MWU2Zi05ZTk5LTRiY2YtYTMwZC01YzcwYzFhNGEzMmIiLCJlbWFpbCI6InVzZXIxQGxvY2FsaG9zdC5jb20iLCJqdGkiOiIxNGI4OWE4My00NDE4LTQyNTUtYmU4Yi01ZTU4YmRhMGVjNTAiLCJuYW1lIjoiQWRtaW4gQWRtaW5vdmljaCIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IkFkbWluaXN0cmF0b3IiLCJleHAiOjE3OTYxNTEyOTQsImlzcyI6IkhvdGVsTGlzdGluZ0FwaSIsImF1ZCI6IkhvdGVsTGlzdGluZ0FwaUNsaWVudCJ9.kurIfb6tRhNg0KEj56JM4pqcTveyE1wtaesBxI3CFYs
+Authorization: Bearer {{token}}
 
 ###
 
@@ -75,6 +75,7 @@ Accept: application/json
 
 PUT {{HotelListingApi_HostAddress}}/api/countries/{{countryId}}
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 {
     "countryId": 2004,
@@ -92,14 +93,16 @@ Content-Type: application/json-patch+json
     {
         "op": "replace",
         "path": "/name",
-        "value": "Jamaica Updated"
+        "value": "Jamaica"
     },
     {
         "op": "replace",
         "path": "/shortName",
-        "value": "JM Updated"
+        "value": "JM"
     }
 ]
+
+###
 
 // Authentification requests
 

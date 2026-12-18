@@ -13,7 +13,7 @@ using HotelListingApiCommon.Models.Filtering;
 
 namespace HotelListingApiApplication.Services;
 
-public class HotelService(HotelListingDbContext context, IMapper mapper) : IHotelService
+public class HotelService(HotelListingDbContext context, IMapper mapper, ICountryService countryService) : IHotelService
 {
     public async Task<Result<PagedResult<GetHotelsDto>>> GetHotelsAsync(
         PaginationParameters paginationParameters, HotelFilterParameters? filters)
@@ -49,13 +49,15 @@ public class HotelService(HotelListingDbContext context, IMapper mapper) : IHote
 
             if (!string.IsNullOrWhiteSpace(filters.Location))
             {
-                query = query.Where(h => h.Address.Contains(filters.Location));
+                var location = filters.Location.Trim();
+                query = query.Where(h => EF.Functions.Like(h.Address, $"%{location}%"));
             }
 
             if (!string.IsNullOrWhiteSpace(filters.Search))
             {
-                query = query.Where(h => h.Name.Contains(filters.Search)
-                    || h.Address.Contains(filters.Search));
+                var search = filters.Search.Trim();
+                query = query.Where(h => EF.Functions.Like(h.Name, $"%{search}%") 
+                    || EF.Functions.Like(h.Address, $"%{search}%"));
             }
 
             query = filters.SortBy?.ToLower() switch
@@ -109,14 +111,26 @@ public class HotelService(HotelListingDbContext context, IMapper mapper) : IHote
     {
         try
         {
+            if (id != hotelDto.Id)
+            {
+                return Result.BadRequest(new Error(ErrorCodes.Validation, $"Hotel ID mismatch"));
+            }
+
             var hotel = await context.Hotels.FindAsync(id);
             if (hotel == null)
             {
                 return Result.NotFound(new Error(ErrorCodes.NotFound, $"Hotel '{id}' not found"));
             }
 
-            // Update the tracked entity in place
+            var countryExists = await countryService.CountryExistsAsync(hotelDto.CountryId);
+            if (!countryExists)
+            {
+                return Result.NotFound(new Error(ErrorCodes.NotFound, $"Country '{hotelDto.CountryId}' was not found"));
+            }
+
             mapper.Map(hotelDto, hotel);
+
+            context.Hotels.Update(hotel);
             await context.SaveChangesAsync();
 
             return Result.Success();
@@ -131,10 +145,17 @@ public class HotelService(HotelListingDbContext context, IMapper mapper) : IHote
     {
         try
         {
-            var exists = await HotelExistsAsync(hotelDto.Name);
-            if(exists)
+            var countryExists = await countryService.CountryExistsAsync(hotelDto.CountryId);
+            if (!countryExists)
             {
-                return Result<GetHotelDto>.BadRequest(new Error(ErrorCodes.Duplicate, $"Hotel '{hotelDto.Name}' already exists"));
+                return Result<GetHotelDto>.Failure(new Error(ErrorCodes.NotFound,
+                    $"Country '{hotelDto.CountryId}' was not found"));
+            }
+
+            var duplicateExists = await HotelExistsAsync(hotelDto.Name, hotelDto.CountryId);
+            if(duplicateExists)
+            {
+                return Result<GetHotelDto>.BadRequest(new Error(ErrorCodes.Duplicate, $"Hotel '{hotelDto.Name}' already exists in the selected country"));
             }
             var hotel = mapper.Map<Hotel>(hotelDto);
             context.Hotels.Add(hotel);
@@ -179,8 +200,10 @@ public class HotelService(HotelListingDbContext context, IMapper mapper) : IHote
         return await context.Hotels.AnyAsync(h => h.Id == id);
     }
 
-    public async Task<bool> HotelExistsAsync(string name)
+    public async Task<bool> HotelExistsAsync(string name, int countryId)
     {
-        return await context.Hotels.AnyAsync(h => h.Name == name);
+        var normalizedname = name.ToLower().Trim();
+        return await context.Hotels.AnyAsync(h => h.Name.ToLower().Trim() == normalizedname
+            && h.CountryId == countryId);
     }
 }

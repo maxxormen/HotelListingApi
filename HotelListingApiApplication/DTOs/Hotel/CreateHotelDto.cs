@@ -19,5 +19,6 @@ public class CreateHotelDto
 
 public class UpdateHotelDto : CreateHotelDto
 {
-
+    [Required]
+    public int Id { get; set; }
 }
